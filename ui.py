@@ -49,6 +49,7 @@ class CourseSelectionWindow(QMainWindow):
         self.result_list.setAlternatingRowColors(True)
         # self.result_list.setStyleSheet("QListWidget::item:selected{background-color: rgb(200, 200, 200);}")
 
+
     def clear_selection(self):
         self.selected_list.clear()
 
@@ -131,10 +132,14 @@ class LoginDialog(QtWidgets.QDialog):
         self.login_button = QtWidgets.QPushButton('登录', self)
         self.cancel_button = QtWidgets.QPushButton('取消', self)
 
+        # 添加 "记住密码" 复选框
+        self.remember_me_checkbox = QtWidgets.QCheckBox('记住密码', self)
+
         # 将用户名、密码输入框和按钮放入表单布局中
         form_layout = QtWidgets.QFormLayout(self)
         form_layout.addRow('用户名:', self.username_input)
         form_layout.addRow('密码:', self.password_input)
+        form_layout.addRow('', self.remember_me_checkbox)
         button_layout = QtWidgets.QHBoxLayout()
         button_layout.addWidget(self.login_button)
         button_layout.addWidget(self.cancel_button)
@@ -144,6 +149,17 @@ class LoginDialog(QtWidgets.QDialog):
         self.login_button.clicked.connect(self.accept)
         self.cancel_button.clicked.connect(self.reject)
 
-    def get_username_password(self):
-        # 获取用户名和密码
-        return self.username_input.text(), self.password_input.text()
+    def get_credentials(self):
+        # 获取用户名、密码以及复选框状态
+        return (
+            self.username_input.text(),
+            self.password_input.text(),
+            self.remember_me_checkbox.isChecked()
+        )
+
+    def set_credentials(self, username, password):
+        # 用于预设用户名和密码
+        self.username_input.setText(username)
+        self.password_input.setText(password)
+        if username and password:
+            self.remember_me_checkbox.setChecked(True)

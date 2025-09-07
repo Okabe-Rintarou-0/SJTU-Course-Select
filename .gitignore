@@ -138,3 +138,4 @@ model.pickle
 ckpt.pth
 dataset.zip
 *.onnx
+config.ini
