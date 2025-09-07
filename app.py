@@ -34,11 +34,11 @@ class App:
                 print('用户名:', username)
                 print('密码:', password)
                 try:
-                    self.cli = pysjtu.create_client(username=username, password=password)
+                    self.cli = pysjtu.create_client(username=username, password=password, ocr=pysjtu.ocr.NNRecognizer())
                     print('登录成功！')
                     return
                 except LoginException:
-                    print('用户名或密码错误！')
+                    print('登录失败！请检查用户名和密码是否出错，若确定未出错，请多次尝试！')
                 except Exception as e:
                     print(e)
             else:
